@@ -1,0 +1,13 @@
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\service\UserService.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\exception\GlobalExceptionHandler.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\dto\RegisterDTO.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\MusicApplication.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\config\SecurityConfig.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\common\Result.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\config\JwtUtil.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\config\CorsConfig.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\controller\UserController.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\service\impl\UserServiceImpl.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\dto\LoginDTO.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\entity\User.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\mapper\UserMapper.java
