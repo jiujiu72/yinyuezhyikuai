@@ -1,0 +1,13 @@
+com\example\music\config\CorsConfig.class
+com\example\music\exception\GlobalExceptionHandler.class
+com\example\music\common\Result.class
+com\example\music\mapper\UserMapper.class
+com\example\music\config\SecurityConfig.class
+com\example\music\entity\User.class
+com\example\music\dto\RegisterDTO.class
+com\example\music\dto\LoginDTO.class
+com\example\music\service\UserService.class
+com\example\music\service\impl\UserServiceImpl.class
+com\example\music\controller\UserController.class
+com\example\music\MusicApplication.class
+com\example\music\config\JwtUtil.class

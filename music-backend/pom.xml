@@ -14,7 +14,7 @@
     <artifactId>music-backend</artifactId>
     <version>1.0.0</version>
     <name>music-backend</name>
-    <description>Music Backend - Login & Register</description>
+    <description>Music Backend - Login and Register</description>
 
     <properties>
         <java.version>17</java.version>

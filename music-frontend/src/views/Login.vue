@@ -85,7 +85,7 @@ const handleLogin = async () => {
     localStorage.setItem('token', res.data.token)
     localStorage.setItem('username', res.data.username)
     ElMessage.success('登录成功！')
-    router.push('/login')
+    router.push('/')
   } catch (error) {
     console.error('登录失败:', error)
   } finally {
