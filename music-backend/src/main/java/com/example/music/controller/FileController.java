@@ -1,12 +1,15 @@
 package com.example.music.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.net.MalformedURLException;
 import java.nio.file.Path;
@@ -20,18 +23,17 @@ public class FileController {
     private String uploadPath;
 
     @GetMapping("/**")
-    public ResponseEntity<Resource> getFile(@RequestParam(required = false) String path) {
+    public ResponseEntity<Resource> getFile(HttpServletRequest request) {
         try {
-            String fullPath = uploadPath;
-            if (path != null && !path.isEmpty()) {
-                fullPath += path;
-            } else {
-                String requestURI = path;
-                if (requestURI != null && requestURI.startsWith("/api/files/")) {
-                    String filePath = requestURI.substring("/api/files/".length());
-                    fullPath += filePath;
-                }
+            String requestURI = request.getRequestURI();
+            
+            String filePath = "";
+            String prefix = "/api/files/";
+            if (requestURI.startsWith(prefix)) {
+                filePath = requestURI.substring(prefix.length());
             }
+            
+            String fullPath = uploadPath + filePath;
             
             Path file = Paths.get(fullPath).normalize();
             Resource resource = new UrlResource(file.toUri());
