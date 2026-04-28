@@ -84,7 +84,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { getRecommendPlaylists, getHotSongs, getNewSongs, toggleLike } from '../api/song'
+import { getRecommendPlaylists } from '../api/playlist'
+import { getHotSongs, getNewSongs, toggleLike } from '../api/song'
 import store from '../store'
 
 const router = useRouter()
