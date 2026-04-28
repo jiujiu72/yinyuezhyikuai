@@ -3,6 +3,11 @@
     <div class="playlist-header" v-if="playlist">
       <div class="playlist-cover-large">
         <img :src="playlist.cover || defaultCover" alt="cover">
+        <div class="cover-overlay" @click="playAll">
+          <svg class="overlay-play-icon" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" fill="currentColor"/>
+          </svg>
+        </div>
       </div>
       <div class="playlist-info">
         <div class="info-row">
@@ -15,81 +20,126 @@
               <img :src="''" alt="avatar">
             </div>
             <span class="creator-name">用户</span>
-            <span class="create-time">{{ playlist.createTime }}</span>
+            <span class="create-time">{{ formatDate(playlist.createTime) }}</span>
           </div>
         </div>
-        <div class="desc-row">
+        <div class="desc-row" v-if="playlist.description">
           <span class="desc-label">标签：</span>
-          <span class="desc-content">{{ playlist.description || '暂无简介' }}</span>
+          <span class="desc-content">{{ playlist.description }}</span>
         </div>
         <div class="stats-row">
-          <span class="stat-item">🎵 {{ formatCount(playlist.playCount) }} 播放</span>
-          <span class="stat-item">⭐ {{ formatCount(playlist.collectCount) }} 收藏</span>
-          <span class="stat-item">📋 {{ playlist.songCount || 0 }} 首歌</span>
+          <span class="stat-item">
+            <svg class="stat-icon" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" fill="currentColor"/>
+            </svg>
+            {{ formatCount(playlist.playCount) }} 播放
+          </span>
+          <span class="stat-item">
+            <svg class="stat-icon" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+            </svg>
+            {{ formatCount(playlist.collectCount) }} 收藏
+          </span>
+          <span class="stat-item">
+            <svg class="stat-icon" viewBox="0 0 24 24">
+              <path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z" fill="currentColor"/>
+            </svg>
+            {{ playlist.songCount || 0 }} 首歌
+          </span>
         </div>
         <div class="action-row" v-if="isLoggedIn">
-          <el-button type="primary" class="play-all-btn" @click="playAll">
-            ▶️ 播放全部
-          </el-button>
-          <el-button :type="playlist.isCollected ? 'danger' : 'default'" class="collect-btn" @click="toggleCollect">
-            {{ playlist.isCollected ? '取消收藏' : '收藏歌单' }}
-          </el-button>
+          <div class="action-btn-group">
+            <button class="action-btn primary play-btn" @click="playAll">
+              <svg class="btn-icon" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" fill="currentColor"/>
+              </svg>
+              <span>播放全部</span>
+            </button>
+            <button 
+              class="action-btn collect-btn" 
+              :class="{ 'collected': playlist.isCollected }"
+              @click="toggleCollect"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+              </svg>
+              <span>{{ playlist.isCollected ? '已收藏' : '收藏' }}</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="playlist-songs" v-if="songs.length > 0">
       <div class="songs-header">
-        <h3 class="songs-title">歌曲列表</h3>
+        <div class="songs-header-row">
+          <div class="col col-index">#</div>
+          <div class="col col-title">标题</div>
+          <div class="col col-album">专辑</div>
+          <div class="col col-duration">时长</div>
+        </div>
       </div>
       <div class="song-list">
         <div 
           v-for="(song, index) in songs" 
           :key="song.id"
           class="song-item"
+          :class="{ 'playing': currentSong?.id === song.id }"
           @click="playSong(song)"
         >
-          <div class="song-index" :class="{ 'hot': index < 3 }">
-            {{ index + 1 }}
+          <div class="col col-index">
+            <span class="index-text" :class="{ 'hot': index < 3 }">{{ index + 1 }}</span>
+            <svg class="play-icon" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" fill="currentColor"/>
+            </svg>
           </div>
-          <div class="song-cover-small">
-            <img :src="song.cover || defaultCover" alt="cover">
+          <div class="col col-title">
+            <div class="song-cover-small">
+              <img :src="song.cover || defaultCover" alt="cover">
+            </div>
+            <div class="song-info">
+              <div class="song-name">{{ song.title }}</div>
+              <div class="song-artist">{{ song.artist }}</div>
+            </div>
           </div>
-          <div class="song-info">
-            <div class="song-name">{{ song.title }}</div>
-            <div class="song-artist">{{ song.artist }}</div>
-          </div>
-          <div class="song-album">{{ song.album || '-' }}</div>
-          <div class="song-duration">{{ formatDuration(song.duration) }}</div>
-          <div class="song-actions" v-if="isLoggedIn">
-            <span 
-              class="action-btn like-btn" 
+          <div class="col col-album">{{ song.album || '-' }}</div>
+          <div class="col col-duration">{{ formatDuration(song.duration) }}</div>
+          <div class="col col-actions" v-if="isLoggedIn">
+            <button 
+              class="mini-btn like-btn" 
               :class="{ 'liked': song.isLiked }"
               @click.stop="toggleSongLike(song, index)"
             >
-              ❤️
-            </span>
-            <el-popover placement="top" width="200" trigger="click">
-              <template #reference>
-                <span class="action-btn more-btn">⋮</span>
-              </template>
-              <div class="action-menu">
-                <div class="menu-item" @click="addToMyPlaylist(song)">添加到歌单</div>
-              </div>
-            </el-popover>
+              <svg class="mini-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+              </svg>
+            </button>
+            <button class="mini-btn more-btn" @click.stop="showMore(song, index)">
+              <svg class="mini-icon" viewBox="0 0 24 24">
+                <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
     </div>
 
     <div class="empty-state" v-else-if="!loading">
-      <div class="empty-icon">📋</div>
-      <div class="empty-text">暂无歌曲</div>
+      <div class="empty-wrapper">
+        <svg class="empty-icon" viewBox="0 0 24 24">
+          <path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z" fill="currentColor"/>
+        </svg>
+        <span class="empty-text">暂无歌曲</span>
+      </div>
     </div>
 
     <div class="loading-state" v-if="loading">
-      <div class="loading-icon">⏳</div>
-      <div class="loading-text">加载中...</div>
+      <div class="loading-wrapper">
+        <svg class="loading-spinner" viewBox="0 0 24 24">
+          <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8z" fill="currentColor"/>
+        </svg>
+        <span class="loading-text">加载中...</span>
+      </div>
     </div>
   </div>
 </template>
@@ -108,10 +158,17 @@ const router = useRouter()
 const playlist = ref(null)
 const songs = ref([])
 const loading = ref(true)
+const currentSong = computed(() => store.state.currentSong)
 
 const defaultCover = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMzMzIi8+Cjx0ZXh0IHg9IjEwMCIgeT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjY2IiBmb250LXNpemU9IjQwIj7wn46WPC90ZXh0Pgo8L3N2Zz4='
 
 const isLoggedIn = computed(() => !!localStorage.getItem('token'))
+
+const formatDate = (dateStr) => {
+  if (!dateStr) return ''
+  const date = new Date(dateStr)
+  return date.toLocaleDateString('zh-CN')
+}
 
 const formatCount = (count) => {
   if (!count) return '0'
@@ -169,8 +226,8 @@ const toggleCollect = async () => {
   }
 }
 
-const addToMyPlaylist = (song) => {
-  ElMessage.info('请先创建歌单')
+const showMore = (song, index) => {
+  ElMessage.info('更多功能开发中')
 }
 
 const loadPlaylistDetail = async () => {
@@ -204,13 +261,14 @@ onMounted(() => {
 
 <style scoped>
 .playlist-detail-container {
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 20px;
 }
 
 .playlist-header {
   display: flex;
-  gap: 30px;
+  gap: 35px;
   padding: 30px;
   background: #fff;
   border-radius: 8px;
@@ -218,11 +276,13 @@ onMounted(() => {
 }
 
 .playlist-cover-large {
-  width: 200px;
-  height: 200px;
+  width: 208px;
+  height: 208px;
   border-radius: 4px;
   overflow: hidden;
   flex-shrink: 0;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
 .playlist-cover-large img {
@@ -231,11 +291,35 @@ onMounted(() => {
   object-fit: cover;
 }
 
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.playlist-cover-large:hover .cover-overlay {
+  opacity: 1;
+}
+
+.overlay-play-icon {
+  width: 60px;
+  height: 60px;
+  color: #fff;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
 .playlist-info {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 16px;
 }
 
 .info-row {
@@ -248,15 +332,19 @@ onMounted(() => {
   font-size: 12px;
   color: #c20c0c;
   border: 1px solid #c20c0c;
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 2px;
+  flex-shrink: 0;
 }
 
 .playlist-title {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
   color: #333;
   margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .creator-row {
@@ -271,11 +359,11 @@ onMounted(() => {
 }
 
 .creator-avatar {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   overflow: hidden;
-  background: #999;
+  background: #e8e8e8;
 }
 
 .creator-avatar img {
@@ -285,7 +373,7 @@ onMounted(() => {
 }
 
 .creator-name {
-  font-size: 14px;
+  font-size: 13px;
   color: #333;
 }
 
@@ -296,8 +384,8 @@ onMounted(() => {
 
 .desc-row {
   display: flex;
-  gap: 8px;
-  font-size: 14px;
+  gap: 6px;
+  font-size: 13px;
 }
 
 .desc-label {
@@ -307,6 +395,7 @@ onMounted(() => {
 
 .desc-content {
   color: #333;
+  line-height: 1.6;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -316,8 +405,8 @@ onMounted(() => {
 
 .stats-row {
   display: flex;
-  gap: 20px;
-  font-size: 14px;
+  gap: 30px;
+  font-size: 13px;
   color: #666;
 }
 
@@ -327,25 +416,64 @@ onMounted(() => {
   gap: 4px;
 }
 
+.stat-icon {
+  width: 14px;
+  height: 14px;
+  color: #999;
+}
+
 .action-row {
+  margin-top: 8px;
+}
+
+.action-btn-group {
   display: flex;
-  gap: 15px;
-  margin-top: 10px;
+  gap: 12px;
 }
 
-.play-all-btn {
-  background: #c20c0c;
-  border-color: #c20c0c;
-  padding: 10px 30px;
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 22px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid #e8e8e8;
+  background: #fafafa;
+  color: #333;
 }
 
-.play-all-btn:hover {
-  background: #a30a0a;
-  border-color: #a30a0a;
+.action-btn:hover {
+  background: #f0f0f0;
 }
 
-.collect-btn {
-  padding: 10px 20px;
+.action-btn.primary {
+  background: linear-gradient(135deg, #ec4141 0%, #c20c0c 100%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 12px rgba(236, 65, 65, 0.3);
+}
+
+.action-btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(236, 65, 65, 0.4);
+}
+
+.collect-btn.collected {
+  background: #fff0f0;
+  border-color: #ec4141;
+  color: #ec4141;
+}
+
+.collect-btn.collected .btn-icon {
+  color: #ec4141;
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
 }
 
 .playlist-songs {
@@ -355,15 +483,48 @@ onMounted(() => {
 }
 
 .songs-header {
-  padding: 15px 20px;
+  background: #fafafa;
   border-bottom: 1px solid #f0f0f0;
 }
 
-.songs-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: #333;
-  margin: 0;
+.songs-header-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  font-size: 12px;
+  color: #999;
+}
+
+.col {
+  flex-shrink: 0;
+}
+
+.col-index {
+  width: 60px;
+  text-align: center;
+}
+
+.col-title {
+  flex: 1;
+  min-width: 0;
+  padding-left: 10px;
+}
+
+.col-album {
+  width: 180px;
+  padding: 0 10px;
+}
+
+.col-duration {
+  width: 80px;
+  text-align: center;
+}
+
+.col-actions {
+  width: 60px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .song-list {
@@ -373,30 +534,52 @@ onMounted(() => {
 .song-item {
   display: flex;
   align-items: center;
-  padding: 12px 20px;
+  padding: 10px 20px;
   cursor: pointer;
   transition: background-color 0.2s ease;
   border-bottom: 1px solid #f5f5f5;
 }
 
 .song-item:hover {
-  background-color: #f5f5f5;
+  background-color: #f9f9f9;
 }
 
 .song-item:last-child {
   border-bottom: none;
 }
 
-.song-index {
-  width: 40px;
-  text-align: center;
-  font-size: 14px;
-  color: #999;
-  flex-shrink: 0;
+.song-item.playing {
+  background-color: #fff5f5;
 }
 
-.song-index.hot {
-  color: #c20c0c;
+.song-item.playing .index-text {
+  display: none;
+}
+
+.song-item.playing .play-icon {
+  display: block;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.play-icon {
+  width: 14px;
+  height: 14px;
+  color: #ec4141;
+  display: none;
+}
+
+.index-text {
+  font-size: 14px;
+  color: #999;
+}
+
+.index-text.hot {
+  color: #ec4141;
   font-weight: 600;
 }
 
@@ -405,7 +588,6 @@ onMounted(() => {
   height: 40px;
   border-radius: 4px;
   overflow: hidden;
-  margin-right: 12px;
   flex-shrink: 0;
 }
 
@@ -418,7 +600,7 @@ onMounted(() => {
 .song-info {
   flex: 1;
   min-width: 0;
-  padding-right: 10px;
+  margin-left: 12px;
 }
 
 .song-name {
@@ -438,90 +620,131 @@ onMounted(() => {
   text-overflow: ellipsis;
 }
 
-.song-album {
-  width: 150px;
-  font-size: 14px;
+.col-album {
+  font-size: 13px;
   color: #666;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  flex-shrink: 0;
 }
 
-.song-duration {
-  width: 60px;
-  text-align: right;
-  font-size: 14px;
+.col-duration {
+  font-size: 13px;
   color: #999;
-  flex-shrink: 0;
 }
 
-.song-actions {
-  width: 80px;
+.mini-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 15px;
-  flex-shrink: 0;
+  justify-content: center;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-.song-item:hover .song-actions {
+.song-item:hover .mini-btn {
   opacity: 1;
 }
 
-.action-btn {
-  cursor: pointer;
+.mini-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.mini-icon {
+  width: 16px;
+  height: 16px;
   color: #999;
-  font-size: 16px;
 }
 
-.action-btn:hover {
-  color: #333;
+.like-btn:hover .mini-icon {
+  color: #ec4141;
 }
 
-.like-btn.liked {
-  color: #c20c0c;
-}
-
-.more-btn {
-  font-size: 18px;
-}
-
-.action-menu {
-  display: flex;
-  flex-direction: column;
-}
-
-.menu-item {
-  padding: 8px 12px;
-  cursor: pointer;
-  font-size: 14px;
-  color: #333;
-}
-
-.menu-item:hover {
-  background: #f5f5f5;
+.like-btn.liked .mini-icon {
+  color: #ec4141;
 }
 
 .empty-state,
 .loading-state {
   text-align: center;
-  padding: 60px 20px;
+  padding: 80px 20px;
   background: #fff;
   border-radius: 8px;
 }
 
-.empty-icon,
-.loading-icon {
-  font-size: 48px;
-  margin-bottom: 16px;
+.empty-wrapper,
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
-.empty-text,
-.loading-text {
-  font-size: 16px;
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  color: #ddd;
+}
+
+.empty-text {
+  font-size: 14px;
   color: #999;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  color: #ec4141;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 14px;
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  .playlist-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .playlist-cover-large {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .info-row {
+    justify-content: center;
+  }
+  
+  .stats-row {
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  .action-btn-group {
+    justify-content: center;
+  }
+  
+  .col-album {
+    display: none;
+  }
+  
+  .col-actions {
+    width: 50px;
+  }
 }
 </style>

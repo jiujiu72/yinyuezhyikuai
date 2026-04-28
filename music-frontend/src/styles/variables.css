@@ -1,0 +1,95 @@
+:root {
+  --primary-color: #ec4141;
+  --primary-dark: #c20c0c;
+  --primary-light: #ff6b6b;
+  
+  --bg-sidebar: #191818;
+  --bg-header: #242424;
+  --bg-player: #2a2a2a;
+  --bg-content: #f5f5f5;
+  --bg-white: #ffffff;
+  --bg-hover: #333333;
+  --bg-active: #2a2a2a;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #9a9a9a;
+  --text-muted: #666666;
+  --text-dark: #333333;
+  --text-dark-secondary: #666666;
+  
+  --border-color: #000000;
+  --border-light: #2a2a2a;
+  --border-content: #f0f0f0;
+  
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+  
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease;
+  
+  --sidebar-width: 200px;
+  --header-height: 60px;
+  --player-height: 70px;
+  
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+  background-color: var(--bg-content);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e5e5e5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}

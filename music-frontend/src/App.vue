@@ -48,10 +48,35 @@ onMounted(() => {
   box-sizing: border-box;
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
   font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
   background-color: #f5f5f5;
-  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #333;
+  font-size: 14px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background: none;
+  font-family: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  outline: none;
 }
 
 .app-container {
@@ -61,10 +86,11 @@ body {
 
 .app-main {
   margin-left: 200px;
-  margin-top: 60px;
+  margin-top: 54px;
   padding: 20px;
-  min-height: calc(100vh - 60px - 53px);
+  min-height: calc(100vh - 54px - 70px);
   overflow-y: auto;
+  background-color: #f5f5f5;
 }
 
 .app-main.auth-page {
@@ -74,7 +100,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
 }
 
 ::-webkit-scrollbar {
@@ -83,15 +109,20 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #f0f0f0;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #444;
+  background: #c1c1c1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #a8a8a8;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 </style>
