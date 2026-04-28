@@ -21,6 +21,7 @@ public class Song {
     private Integer duration;
     private Integer playCount;
     private Integer likeCount;
+    private Integer status;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
 }

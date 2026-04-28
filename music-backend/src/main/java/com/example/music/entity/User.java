@@ -24,6 +24,7 @@ public class User {
     private Integer followerCount;
     private Integer followingCount;
     private Integer playCount;
+    private Integer role;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
 }
