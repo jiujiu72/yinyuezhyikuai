@@ -1,4 +1,5 @@
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\entity\UserFollow.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\controller\AdminUserController.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\dto\UpdateUserInfoDTO.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\dto\RankSongDTO.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\entity\Song.java
@@ -17,6 +18,7 @@ D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\mapper\Us
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\entity\RankListSong.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\controller\UserController.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\controller\SongController.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\dto\AdminUserDTO.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\mapper\RankListMapper.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\service\UserService.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\mapper\RankListSongMapper.java
@@ -28,6 +30,7 @@ D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\mapper\Pl
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\dto\UserInfoDTO.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\mapper\PlayHistoryMapper.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\service\impl\SongServiceImpl.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\controller\AdminRankController.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\mapper\SongMapper.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\dto\RankListDTO.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\entity\PlaylistSong.java
@@ -36,13 +39,16 @@ D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\service\i
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\entity\User.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\mapper\UserMapper.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\dto\PlaylistDTO.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\dto\UpdateRankSongDTO.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\exception\GlobalExceptionHandler.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\controller\RankController.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\MusicApplication.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\common\Result.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\config\JwtUtil.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\dto\ReviewSongDTO.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\entity\PlayHistory.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\service\RankService.java
+D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\controller\AdminSongController.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\controller\PlaylistController.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\service\SongService.java
 D:\新建文件夹\springboot\music-backend\src\main\java\com\example\music\mapper\PlaylistMapper.java

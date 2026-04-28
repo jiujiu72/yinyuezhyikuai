@@ -4,6 +4,7 @@ com\example\music\mapper\PlayHistoryMapper.class
 com\example\music\entity\Song.class
 com\example\music\mapper\SongMapper.class
 com\example\music\entity\PlayHistory.class
+com\example\music\controller\AdminUserController.class
 com\example\music\service\UserService.class
 com\example\music\entity\UserCollectPlaylist.class
 com\example\music\dto\UpdatePasswordDTO.class
@@ -11,8 +12,10 @@ com\example\music\controller\SongController.class
 com\example\music\mapper\RankListSongMapper.class
 com\example\music\mapper\UserCollectPlaylistMapper.class
 com\example\music\config\JwtAuthenticationFilter.class
+com\example\music\dto\AdminUserDTO.class
 com\example\music\exception\GlobalExceptionHandler.class
 com\example\music\service\PlaylistService.class
+com\example\music\dto\UpdateRankSongDTO.class
 com\example\music\dto\UserInfoDTO.class
 com\example\music\config\SecurityConfig.class
 com\example\music\entity\UserFollow.class
@@ -20,10 +23,12 @@ com\example\music\config\JwtUtil.class
 com\example\music\dto\UpdateUserInfoDTO.class
 com\example\music\service\impl\PlaylistServiceImpl.class
 com\example\music\dto\RankSongDTO.class
+com\example\music\dto\ReviewSongDTO.class
 com\example\music\common\Result.class
 com\example\music\mapper\UserMapper.class
 com\example\music\service\impl\RankServiceImpl.class
 com\example\music\service\impl\SongServiceImpl.class
+com\example\music\controller\AdminRankController.class
 com\example\music\dto\RegisterDTO.class
 com\example\music\dto\LoginDTO.class
 com\example\music\mapper\UserFollowMapper.class
@@ -39,6 +44,7 @@ com\example\music\mapper\PlaylistMapper.class
 com\example\music\dto\SongDTO.class
 com\example\music\entity\RankList.class
 com\example\music\config\MybatisPlusConfig.class
+com\example\music\controller\AdminSongController.class
 com\example\music\service\RankService.class
 com\example\music\controller\FileController.class
 com\example\music\entity\User.class
