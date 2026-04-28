@@ -18,5 +18,6 @@ public class UserInfoDTO {
     private Integer followerCount;
     private Integer followingCount;
     private Integer playCount;
+    private Integer role;
     private LocalDateTime createTime;
 }

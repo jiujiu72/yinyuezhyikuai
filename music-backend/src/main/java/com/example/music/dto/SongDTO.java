@@ -14,5 +14,6 @@ public class SongDTO {
     private Integer duration;
     private Integer playCount;
     private Integer likeCount;
+    private Integer status;
     private Boolean isLiked;
 }

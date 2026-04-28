@@ -20,6 +20,7 @@ CREATE TABLE `user` (
   `follower_count` int(11) DEFAULT '0' COMMENT '粉丝数',
   `following_count` int(11) DEFAULT '0' COMMENT '关注数',
   `play_count` int(11) DEFAULT '0' COMMENT '播放次数',
+  `role` tinyint(4) DEFAULT '0' COMMENT '角色：0-普通用户，1-管理员',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
@@ -41,6 +42,7 @@ CREATE TABLE `song` (
   `duration` int(11) DEFAULT '0' COMMENT '时长（秒）',
   `play_count` int(11) DEFAULT '0' COMMENT '播放次数',
   `like_count` int(11) DEFAULT '0' COMMENT '喜欢次数',
+  `status` tinyint(4) DEFAULT '1' COMMENT '状态：0-待审核，1-已通过，2-已拒绝',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`)
@@ -159,6 +161,10 @@ CREATE TABLE `rank_list_song` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='排行榜歌曲关联表';
 
 -- 插入示例数据
+-- 插入管理员账号 (密码: admin123, 使用BCrypt加密)
+INSERT INTO `user` (`username`, `password`, `email`, `phone`, `nickname`, `avatar`, `signature`, `level`, `experience`, `follower_count`, `following_count`, `play_count`, `role`) VALUES
+('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5', 'admin@music.com', '13800138000', '系统管理员', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', '平台系统管理员', 1, 0, 0, 0, 0, 1);
+
 -- 插入示例歌曲
 INSERT INTO `song` (`title`, `artist`, `album`, `cover`, `duration`, `play_count`, `like_count`) VALUES
 ('晴天', '周杰伦', '叶惠美', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 269, 1000000, 50000),

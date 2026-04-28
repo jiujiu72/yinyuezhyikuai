@@ -25,9 +25,10 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String generateToken(String username) {
+    public String generateToken(String username, Integer role) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("username", username);
+        claims.put("role", role);
         return Jwts.builder()
                 .claims(claims)
                 .subject(username)
@@ -35,6 +36,19 @@ public class JwtUtil {
                 .expiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getSecretKey())
                 .compact();
+    }
+    
+    public String generateToken(String username) {
+        return generateToken(username, 0);
+    }
+    
+    public Integer getRoleFromToken(String token) {
+        Claims claims = parseToken(token);
+        Object role = claims.get("role");
+        if (role instanceof Integer) {
+            return (Integer) role;
+        }
+        return 0;
     }
 
     public Claims parseToken(String token) {

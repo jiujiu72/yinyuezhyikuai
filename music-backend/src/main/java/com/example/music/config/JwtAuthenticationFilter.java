@@ -42,11 +42,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     User user = userMapper.selectOne(wrapper);
                     
                     if (user != null) {
+                        String roleName = user.getRole() != null && user.getRole() == 1 ? "ROLE_ADMIN" : "ROLE_USER";
                         UsernamePasswordAuthenticationToken authentication = 
                                 new UsernamePasswordAuthenticationToken(
                                         user, 
                                         null, 
-                                        Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER"))
+                                        Collections.singletonList(new SimpleGrantedAuthority(roleName))
                                 );
                         SecurityContextHolder.getContext().setAuthentication(authentication);
                         
