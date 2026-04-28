@@ -131,6 +131,10 @@
               还没有账号？
               <router-link to="/register" class="register-text">立即注册</router-link>
             </div>
+            
+            <div class="admin-link">
+              <router-link to="/admin/login" class="admin-text">管理员登录入口</router-link>
+            </div>
           </div>
         </div>
       </div>
@@ -559,6 +563,28 @@ const handleLogin = async () => {
 
 .register-text:hover {
   color: #c20c0c;
+}
+
+.admin-link {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.admin-text {
+  font-size: 13px;
+  color: #999;
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.admin-text:hover {
+  color: #1a1a2e;
+  border-color: #1a1a2e;
+  background: rgba(26, 26, 46, 0.05);
 }
 
 @media (max-width: 768px) {
