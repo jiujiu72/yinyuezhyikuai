@@ -163,7 +163,7 @@ CREATE TABLE `rank_list_song` (
 -- 插入示例数据
 -- 插入管理员账号 (密码: admin123, 使用BCrypt加密)
 INSERT INTO `user` (`username`, `password`, `email`, `phone`, `nickname`, `avatar`, `signature`, `level`, `experience`, `follower_count`, `following_count`, `play_count`, `role`) VALUES
-('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5', 'admin@music.com', '13800138000', '系统管理员', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', '平台系统管理员', 1, 0, 0, 0, 0, 1);
+('admin', '$2a$10$pVCiPe3VH1dNNsAhjZWSEejjHd6/M4OmL/GF24of.lt2VQGH5lye6', 'admin@music.com', '13800138000', '系统管理员', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', '平台系统管理员', 1, 0, 0, 0, 0, 1);
 
 -- 插入示例歌曲
 INSERT INTO `song` (`title`, `artist`, `album`, `cover`, `duration`, `play_count`, `like_count`) VALUES
