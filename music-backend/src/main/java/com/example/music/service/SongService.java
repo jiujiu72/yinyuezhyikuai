@@ -12,6 +12,7 @@ public interface SongService extends IService<Song> {
     Result<Page<SongDTO>> getSongsByPage(Integer page, Integer size, String keyword);
     Result<SongDTO> getSongById(Long songId, Long userId);
     Result<List<SongDTO>> getRecommendSongs(Long userId, Integer limit);
+    Result<List<SongDTO>> getDailyRecommendSongs(Long userId);
     Result<List<SongDTO>> getHotSongs(Integer limit);
     Result<List<SongDTO>> getNewSongs(Integer limit);
     Result<Boolean> toggleLike(Long userId, Long songId);

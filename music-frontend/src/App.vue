@@ -23,7 +23,11 @@ import { getUserInfo } from './api/user'
 const route = useRoute()
 
 const authPages = ['/login', '/register']
-const isAuthPage = computed(() => authPages.includes(route.path))
+const adminPages = ['/admin/login', '/admin', '/admin/dashboard', '/admin/user', '/admin/song', '/admin/rank']
+const isAuthPage = computed(() => {
+  return authPages.includes(route.path) || 
+         adminPages.some(page => route.path.startsWith(page))
+})
 
 const loadUserInfo = async () => {
   if (localStorage.getItem('token')) {

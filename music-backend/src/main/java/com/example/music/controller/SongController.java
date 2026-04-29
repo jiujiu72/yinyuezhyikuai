@@ -54,6 +54,17 @@ public class SongController {
         }
     }
 
+    @GetMapping("/daily-recommend")
+    public Result<List<SongDTO>> getDailyRecommendSongs(
+            @AuthenticationPrincipal User user) {
+        try {
+            Long userId = user != null ? user.getId() : null;
+            return songService.getDailyRecommendSongs(userId);
+        } catch (Exception e) {
+            return Result.error("获取每日推荐失败：" + e.getMessage());
+        }
+    }
+
     @GetMapping("/hot")
     public Result<List<SongDTO>> getHotSongs(
             @RequestParam(defaultValue = "20") Integer limit) {
