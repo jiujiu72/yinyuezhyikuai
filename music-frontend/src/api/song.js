@@ -23,6 +23,13 @@ export function getRecommendSongs(limit = 10) {
   })
 }
 
+export function getDailyRecommendSongs() {
+  return request({
+    url: '/song/daily-recommend',
+    method: 'get'
+  })
+}
+
 export function getHotSongs(limit = 20) {
   return request({
     url: '/song/hot',

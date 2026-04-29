@@ -165,18 +165,19 @@ CREATE TABLE `rank_list_song` (
 INSERT INTO `user` (`username`, `password`, `email`, `phone`, `nickname`, `avatar`, `signature`, `level`, `experience`, `follower_count`, `following_count`, `play_count`, `role`) VALUES
 ('admin', '$2a$10$pVCiPe3VH1dNNsAhjZWSEejjHd6/M4OmL/GF24of.lt2VQGH5lye6', 'admin@music.com', '13800138000', '系统管理员', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', '平台系统管理员', 1, 0, 0, 0, 0, 1);
 
--- 插入示例歌曲
-INSERT INTO `song` (`title`, `artist`, `album`, `cover`, `duration`, `play_count`, `like_count`) VALUES
-('晴天', '周杰伦', '叶惠美', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 269, 1000000, 50000),
-('七里香', '周杰伦', '七里香', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 299, 900000, 45000),
-('稻香', '周杰伦', '魔杰座', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 223, 800000, 40000),
-('青花瓷', '周杰伦', '我很忙', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 239, 750000, 38000),
-('告白气球', '周杰伦', '周杰伦的床边故事', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 215, 950000, 48000),
-('夜曲', '周杰伦', '十一月的萧邦', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 225, 850000, 42000),
-('菊花台', '周杰伦', '依然范特西', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 293, 700000, 35000),
-('以父之名', '周杰伦', '叶惠美', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 327, 650000, 32000),
-('双截棍', '周杰伦', '范特西', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 200, 600000, 30000),
-('龙卷风', '周杰伦', 'Jay', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 256, 550000, 28000);
+-- 插入示例歌曲（添加播放URL以便音乐可以正常播放）
+-- 使用 samplelib.com 的免费示例音乐（公共领域，无版权限制）
+INSERT INTO `song` (`title`, `artist`, `album`, `cover`, `url`, `duration`, `play_count`, `like_count`, `status`) VALUES
+('晴天', '周杰伦', '叶惠美', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3', 269, 1000000, 50000, 1),
+('七里香', '周杰伦', '七里香', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 'https://samplelib.com/lib/preview/mp3/sample-12s.mp3', 299, 900000, 45000, 1),
+('稻香', '周杰伦', '魔杰座', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3', 223, 800000, 40000, 1),
+('青花瓷', '周杰伦', '我很忙', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 'https://samplelib.com/lib/preview/mp3/sample-6s.mp3', 239, 750000, 38000, 1),
+('告白气球', '周杰伦', '周杰伦的床边故事', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 'https://samplelib.com/lib/preview/mp3/sample-3s.mp3', 215, 950000, 48000, 1),
+('夜曲', '周杰伦', '十一月的萧邦', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3', 225, 850000, 42000, 1),
+('菊花台', '周杰伦', '依然范特西', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 'https://samplelib.com/lib/preview/mp3/sample-12s.mp3', 293, 700000, 35000, 1),
+('以父之名', '周杰伦', '叶惠美', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3', 327, 650000, 32000, 1),
+('双截棍', '周杰伦', '范特西', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 'https://samplelib.com/lib/preview/mp3/sample-6s.mp3', 200, 600000, 30000, 1),
+('龙卷风', '周杰伦', 'Jay', 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', 'https://samplelib.com/lib/preview/mp3/sample-3s.mp3', 256, 550000, 28000, 1);
 
 -- 插入示例歌单
 INSERT INTO `playlist` (`user_id`, `title`, `cover`, `description`, `play_count`, `collect_count`, `type`, `is_public`) VALUES

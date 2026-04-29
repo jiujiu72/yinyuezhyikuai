@@ -9,6 +9,7 @@ import LikedSongs from '../views/LikedSongs.vue'
 import PlayHistory from '../views/PlayHistory.vue'
 import MyPlaylists from '../views/MyPlaylists.vue'
 import PlaylistDetail from '../views/PlaylistDetail.vue'
+import DailyRecommend from '../views/DailyRecommend.vue'
 import AdminLogin from '../views/AdminLogin.vue'
 import AdminLayout from '../views/admin/AdminLayout.vue'
 import AdminDashboard from '../views/admin/AdminDashboard.vue'
@@ -76,6 +77,12 @@ const routes = [
     name: 'MyPlaylists',
     component: MyPlaylists,
     meta: { title: '我的歌单', requiresAuth: true }
+  },
+  {
+    path: '/daily-recommend',
+    name: 'DailyRecommend',
+    component: DailyRecommend,
+    meta: { title: '每日推荐', requiresAuth: true }
   },
   {
     path: '/admin/login',

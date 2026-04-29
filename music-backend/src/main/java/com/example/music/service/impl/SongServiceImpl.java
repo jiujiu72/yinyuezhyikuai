@@ -18,9 +18,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.stream.Collectors;
 
 @Service
@@ -101,6 +103,55 @@ public class SongServiceImpl extends ServiceImpl<SongMapper, Song> implements So
                     } else {
                         dto.setIsLiked(false);
                     }
+                    return dto;
+                })
+                .collect(Collectors.toList());
+        
+        return Result.success(dtoList);
+    }
+
+    @Override
+    public Result<List<SongDTO>> getDailyRecommendSongs(Long userId) {
+        if (userId == null) {
+            return Result.error(401, "请先登录");
+        }
+        
+        LocalDate today = LocalDate.now();
+        long seed = today.toEpochDay() * 31 + userId;
+        Random random = new Random(seed);
+        
+        LambdaQueryWrapper<Song> countWrapper = new LambdaQueryWrapper<>();
+        Long totalCount = this.count(countWrapper);
+        
+        if (totalCount == 0) {
+            return Result.success(new ArrayList<>());
+        }
+        
+        int recommendCount = Math.min(20, totalCount.intValue());
+        
+        LambdaQueryWrapper<Song> allSongsWrapper = new LambdaQueryWrapper<>();
+        allSongsWrapper.orderByDesc(Song::getPlayCount);
+        List<Song> allSongs = this.list(allSongsWrapper);
+        
+        List<Song> selectedSongs = new ArrayList<>();
+        List<Integer> selectedIndices = new ArrayList<>();
+        
+        while (selectedSongs.size() < recommendCount && selectedIndices.size() < allSongs.size()) {
+            int randomIndex = random.nextInt(allSongs.size());
+            if (!selectedIndices.contains(randomIndex)) {
+                selectedIndices.add(randomIndex);
+                selectedSongs.add(allSongs.get(randomIndex));
+            }
+        }
+        
+        List<SongDTO> dtoList = selectedSongs.stream()
+                .map(song -> {
+                    SongDTO dto = convertToDTO(song);
+                    LambdaQueryWrapper<UserLike> likeWrapper = new LambdaQueryWrapper<>();
+                    likeWrapper.eq(UserLike::getUserId, userId)
+                            .eq(UserLike::getSongId, song.getId());
+                    UserLike userLike = userLikeMapper.selectOne(likeWrapper);
+                    dto.setIsLiked(userLike != null);
                     return dto;
                 })
                 .collect(Collectors.toList());
